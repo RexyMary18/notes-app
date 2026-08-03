@@ -61,9 +61,3 @@ trickiest part to understand was the `useNotes` hook — figuring out why
 you use `setNotes(prev => ...)` instead of just updating the array
 directly, and how the `useEffect` keeps localStorage in sync automatically
 whenever the notes change.
-
-## Possible improvements
-
-- Add routing (React Router) so archive/trash have their own URLs
-- Add a "last edited" timestamp
-- Move from localStorage to a real backend
