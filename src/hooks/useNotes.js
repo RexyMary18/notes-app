@@ -1,22 +1,9 @@
 import { useEffect, useState } from "react";
 import { loadNotes, saveNotes } from "../utils/storage";
 
-// A note looks like:
-// {
-//   id: string,
-//   title: string,
-//   content: string,
-//   tags: string[],
-//   pinned: boolean,
-//   archived: boolean,
-//   trashed: boolean,
-//   createdAt: number,
-// }
-
 export function useNotes() {
-  const [notes, setNotes] = useState(() => loadNotes());
+  const [notes, setNotes] = useState(loadNotes());
 
-  // Persist to localStorage any time notes change.
   useEffect(() => {
     saveNotes(notes);
   }, [notes]);
